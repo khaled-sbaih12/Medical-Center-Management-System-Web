@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Center Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Medical Center Management System</h1>
+      <p>Front-end connected to a separate Back-end API</p>
+    </div>
+    <div id="loginStatus" class="status">Not logged in</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Login</h2>
+      <p class="hint">Demo accounts: admin/admin123, doctor/doctor123, reception/rec123</p>
+      <div class="grid">
+        <input id="username" placeholder="Username" value="admin" />
+        <input id="password" placeholder="Password" type="password" value="admin123" />
+      </div>
+      <button onclick="login()">Login</button>
+      <p id="loginMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Register Patient</h2>
+      <div class="grid">
+        <input id="patientName" placeholder="Full name" />
+        <input id="patientPhone" placeholder="Phone number" />
+        <input id="patientDob" type="date" />
+        <select id="patientGender">
+          <option value="">Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <button onclick="registerPatient()">Save Patient</button>
+      <p id="patientMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Search Patients</h2>
+      <div class="inline">
+        <input id="searchKey" placeholder="Search by ID, name, or phone" />
+        <button onclick="searchPatients()">Search</button>
+      </div>
+      <div id="patientsResult" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Book Appointment</h2>
+      <div class="grid">
+        <input id="appointmentPatientId" placeholder="Patient ID" />
+        <select id="doctorSelect"></select>
+        <input id="appointmentDate" type="date" />
+        <input id="appointmentTime" type="time" />
+      </div>
+      <textarea id="appointmentReason" placeholder="Visit reason"></textarea>
+      <button onclick="bookAppointment()">Confirm Booking</button>
+      <p id="appointmentMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Appointments</h2>
+      <button onclick="loadAppointments()">Refresh Appointments</button>
+      <div id="appointmentsResult" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Check-in Patient</h2>
+      <div class="inline">
+        <input id="checkinAppointmentId" placeholder="Appointment ID" />
+        <button onclick="checkInPatient()">Check-in</button>
+      </div>
+      <p id="checkinMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Record Consultation</h2>
+      <input id="consultAppointmentId" placeholder="Appointment ID" />
+      <textarea id="symptoms" placeholder="Symptoms"></textarea>
+      <textarea id="diagnosis" placeholder="Diagnosis"></textarea>
+      <textarea id="treatmentPlan" placeholder="Treatment plan"></textarea>
+      <textarea id="prescription" placeholder="Prescription"></textarea>
+      <button onclick="recordConsultation()">Save Consultation</button>
+      <p id="consultMessage" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Record Payment</h2>
+      <div class="grid">
+        <input id="paymentAppointmentId" placeholder="Appointment ID" />
+        <input id="paymentAmount" type="number" min="1" placeholder="Amount" />
+        <select id="paymentMethod">
+          <option>Cash</option>
+          <option>Card</option>
+          <option>Insurance</option>
+        </select>
+        <select id="paymentStatus">
+          <option>Paid</option>
+          <option>Pending</option>
+        </select>
+      </div>
+      <button onclick="recordPayment()">Save Payment</button>
+      <p id="paymentMessage" class="message"></p>
+    </section>
+
+    <section class="card wide">
+      <h2>Admin Report</h2>
+      <button onclick="loadReport()">Generate Report</button>
+      <div id="reportResult" class="result"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
